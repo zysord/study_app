@@ -9,11 +9,11 @@ import 'package:study_app/core/net/cx_http.dart';
 /// 课程列表接口只给**教师名字**（`teacherfactor`），没有 puid、也没有头像；
 /// 这个接口才有，返回：
 /// ```json
-/// {"result":1,"data":{"studentcount":68,"name":"算法分析与设计-0001A",
-///   "creatoruserid":"46088544",
+/// {"result":1,"data":{"studentcount":68,"name":"示例课程-0001A",
+///   "creatoruserid":"910000011",
 ///   "course":{"data":[{"imageurl":"https://p.ananas.chaoxing.com/star3/origin/xxx.jpg",
-///                      "name":"算法分析与设计","id":262422498}]},
-///   "courseid":262422498}}
+///                      "name":"示例课程","id":930000011}]},
+///   "courseid":930000011}}
 /// ```
 /// `creatoruserid` 就是**授课教师的 puid**，头像 = `photo.chaoxing.com/p/<puid>_120`
 @immutable

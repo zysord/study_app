@@ -155,7 +155,7 @@ assert.doesNotThrow(() => w.javaJs.someUnknownMethodDefinitelyNotInDex(1, 2, 3))
 //         → 官方 native 算 paramToken/signToken 后回调 → 页面才 GET examcheck、跳答题页。
 // 桥必须在这里完成回调，否则页面永远停在考试须知页。
 posted.length = 0;
-const FUNCKEY = 'startExam_158805061-108692981-1797000000000';
+const FUNCKEY = 'startExam_900000001-920000011-1797000000000';
 let signArgs = null;
 w[FUNCKEY] = function (...args) {
   signArgs = args;

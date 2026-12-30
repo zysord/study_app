@@ -45,7 +45,7 @@ const String _navHtml = '''
 const String _v2Base =
     'https://mooc2-ans.chaoxing.com/mooc2-ans/mycourse/stu'
     '?courseid=930000004&clazzid=920000010&cpi=910000001'
-    '&enc=54e840579a26d5d0cfd1ec24717eba8c&t=1797146203452&v=2&hideHead=';
+    '&enc=90000000000000000000000000000003&t=1797146203452&v=2&hideHead=';
 
 void main() {
   group('parseNav（v2 课程页导航）', () {
@@ -110,7 +110,7 @@ void main() {
       final Uri uri = Uri.parse(u);
       expect(uri.host, 'mooc2-ans.chaoxing.com');
       expect(uri.queryParameters['pageHeader'], '3');
-      expect(uri.queryParameters['enc'], '54e840579a26d5d0cfd1ec24717eba8c');
+      expect(uri.queryParameters['enc'], '90000000000000000000000000000003');
       expect(uri.queryParameters['courseid'], '930000004');
       expect(uri.queryParameters['clazzid'], '920000010');
       expect(uri.queryParameters['cpi'], '910000001');
@@ -123,13 +123,13 @@ void main() {
       expect(u.split('pageHeader=').length, 2, reason: '只能出现一次');
       expect(Uri.parse(u).queryParameters['pageHeader'], '4');
       // 顺序无关：两个 token 都还在
-      expect(u, contains('enc=54e840579a26d5d0cfd1ec24717eba8c'));
+      expect(u, contains('enc=90000000000000000000000000000003'));
     });
 
     test('stripPageHeader 得到干净基址', () {
       final String base = CourseMoreService.stripPageHeader('${_v2Base}0');
       expect(base.contains('pageHeader'), isFalse);
-      expect(base, contains('enc=54e840579a26d5d0cfd1ec24717eba8c'));
+      expect(base, contains('enc=90000000000000000000000000000003'));
     });
 
     test('base 不是 URL 时原样返回（不抛）', () {
@@ -143,8 +143,8 @@ void main() {
       courseId: 930000004,
       clazzId: 920000010,
       cpi: '910000001',
-      enc: '286faea09a34ffd0366b8df978376ecf',
-      openc: '4b5533e85f1f224b2f90a2deb3e49d3c',
+      enc: '90000000000000000000000000000001',
+      openc: '90000000000000000000000000000002',
     );
 
     test('entryUri 打 v2 入口，带 v1 的 enc/openc', () {
@@ -152,8 +152,8 @@ void main() {
       expect(u.toString(), contains('mooc-ans/mycourse/studentcourse'));
       expect(u.queryParameters['courseId'], '930000004');
       expect(u.queryParameters['clazzid'], '920000010');
-      expect(u.queryParameters['enc'], '286faea09a34ffd0366b8df978376ecf');
-      expect(u.queryParameters['openc'], '4b5533e85f1f224b2f90a2deb3e49d3c');
+      expect(u.queryParameters['enc'], '90000000000000000000000000000001');
+      expect(u.queryParameters['openc'], '90000000000000000000000000000002');
       expect(u.queryParameters['v'], '2');
       expect(u.queryParameters['fromMiddle'], '1');
     });

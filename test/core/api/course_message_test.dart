@@ -21,12 +21,12 @@ const String _courseBody = '''
      "studentcount":68,"chatid":"950000000000002","isFiled":0,"isthirdaq":0,
      "isstart":true,"isretire":-1,"name":"示例课程-0001A",
      "beginDate":"2026-03-31 15:51","endDate":"2028-03-31 15:51",
-     "course":{"data":[{"createtime":1774943489000,"teacherfactor":"孙少波",
+     "course":{"data":[{"createtime":1774943489000,"teacherfactor":"示例教师",
        "schools":"示例大学",
-       "imageurl":"https://p.ananas.chaoxing.com/star3/origin/6ce77a10.jpg",
+       "imageurl":"https://p.ananas.chaoxing.com/star3/origin/90000000.jpg",
        "name":"示例课程","id":930000004}]},
      "roletype":3,"id":920000010,"state":0,"cpi":910000001,
-     "bbsid":"5fc59f9bd2b1b0ebfa651d81007a4692","isSquare":0}}
+     "bbsid":"90000000000000000000000000000005","isSquare":0}}
  ]}
 ''';
 
@@ -42,7 +42,7 @@ void main() {
       expect(c.courseId, 930000004);
       expect(c.courseName, '示例课程');
       expect(c.className, '示例课程-0001A');
-      expect(c.teacher, '孙少波');
+      expect(c.teacher, '示例教师');
       expect(c.school, '示例大学');
       expect(c.studentCount, 68);
       expect(c.isStart, isTrue);
@@ -198,15 +198,15 @@ void main() {
   group('课程入口链接（enc/openc）', () {
     const String htmlFixture = '''
 <html><body>
-<a data="/work/getAllWork?classId=920000010&courseId=930000004&isdisplaytable=2&mooc=1&ut=s&enc=286faea09a34ffd0366b8df978376ecf&cpi=910000001&openc=4b5533e85f1f224b2f90a2deb3e49d3c">作业</a>
-<a data="/exam-ans/exam/test?classId=920000010&courseId=930000004&ut=s&enc=286faea09a34ffd0366b8df978376ecf&cpi=910000001&openc=4b5533e85f1f224b2f90a2deb3e49d3c">考试</a>
+<a data="/work/getAllWork?classId=920000010&courseId=930000004&isdisplaytable=2&mooc=1&ut=s&enc=90000000000000000000000000000001&cpi=910000001&openc=90000000000000000000000000000002">作业</a>
+<a data="/exam-ans/exam/test?classId=920000010&courseId=930000004&ut=s&enc=90000000000000000000000000000001&cpi=910000001&openc=90000000000000000000000000000002">考试</a>
 </body></html>
 ''';
 
     test('从课程首页 HTML 里取 enc / openc', () {
       final ({String enc, String openc}) t = CourseService.parseTokens(htmlFixture);
-      expect(t.enc, '286faea09a34ffd0366b8df978376ecf');
-      expect(t.openc, '4b5533e85f1f224b2f90a2deb3e49d3c');
+      expect(t.enc, '90000000000000000000000000000001');
+      expect(t.openc, '90000000000000000000000000000002');
     });
 
     test('页面里没有 token 时返回空（调用方报错，不猜）', () {
@@ -262,7 +262,7 @@ void main() {
         },
       );
       expect(r.error, isNull);
-      expect(r.links!.enc, '286faea09a34ffd0366b8df978376ecf');
+      expect(r.links!.enc, '90000000000000000000000000000001');
       expect(CourseService.cachedLinks(item.clazzId), isNotNull);
 
       // 第二次走缓存，不再请求
@@ -291,17 +291,17 @@ void main() {
     test('封面小图：star3/origin → star4/<hash>/138_78c', () {
       final CourseItem c = CourseService.parse(_courseBody).courses.single;
       expect(c.coverThumb,
-          'https://p.ananas.chaoxing.com/star4/6ce77a10/138_78c.jpg',
-          reason: '夹具里 hash 是 6ce77a10');
+          'https://p.ananas.chaoxing.com/star4/90000000/138_78c.jpg',
+          reason: '夹具里 hash 是 90000000');
       const CourseItem real = CourseItem(
         clazzId: 1,
         courseId: 2,
         courseName: 'n',
         coverUrl:
-            'https://p.ananas.chaoxing.com/star3/origin/6ce77a10dd3268daa7ba6c93e5e76459.jpg',
+            'https://p.ananas.chaoxing.com/star3/origin/90000000000000000000000000000006.jpg',
       );
       expect(real.coverThumb,
-          'https://p.ananas.chaoxing.com/star4/6ce77a10dd3268daa7ba6c93e5e76459/138_78c.jpg');
+          'https://p.ananas.chaoxing.com/star4/90000000000000000000000000000006/138_78c.jpg');
     });
 
     test('封面不是 star3 形态时原样返回', () {
@@ -322,7 +322,7 @@ void main() {
     const String body = '''
 {"result":1,"msg":"获取成功","data":{"studentcount":68,
  "name":"示例课程-0001A","creatoruserid":"910000104",
- "course":{"data":[{"imageurl":"https://p.ananas.chaoxing.com/star3/origin/6ce77a10.jpg",
+ "course":{"data":[{"imageurl":"https://p.ananas.chaoxing.com/star3/origin/90000000.jpg",
                     "name":"示例课程","id":930000004}]},
  "courseid":930000004},"errorMsg":null}
 ''';

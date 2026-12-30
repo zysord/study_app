@@ -28,23 +28,23 @@ const String _detailsBody = '''
 const String _teachersBody = '''
 {"result":1,"data":{"teamAssistantData":[],"clazzId":920000002,"count":2,
  "teamTeacherData":[
-  {"img":"https://photo.chaoxing.com/p/910000102_80","role":1,"loginName":"","name":"2024春","personId":910000103,"userId":"910000102"},
-  {"img":"https://photo.chaoxing.com/p/910000101_80","role":1,"loginName":"","name":"李老师","personId":910000006,"userId":"910000101"}],
+  {"img":"https://photo.chaoxing.com/p/910000102_80","role":1,"loginName":"","name":"教师甲","personId":910000103,"userId":"910000102"},
+  {"img":"https://photo.chaoxing.com/p/910000101_80","role":1,"loginName":"","name":"教师乙","personId":910000006,"userId":"910000101"}],
  "courseId":930000003}}
 ''';
 
 const String _studentsBody = '''
 {"result":1,"data":{"pageCount":3,"lastClazzPersonId":910000007,"pageSize":20,"page":1,
  "list":[
-  {"uid":"900000002","averageWork":0,"img":"https://photo.chaoxing.com/p/900000002_80","role":4,"integral":"0.0","isGroupLeader":false,"name":"王超","personId":910000003,"url":"https://mobilelearn.chaoxing.com/widget/userStudyInfo/studyInfo?courseId=930000003&classId=920000002&uid=900000002"},
-  {"uid":"900000003","img":"https://photo.chaoxing.com/p/900000003_80","role":4,"integral":"12.5","name":"杨婷钰","personId":910000005,"url":"https://mobilelearn.chaoxing.com/widget/userStudyInfo/studyInfo?courseId=930000003&classId=920000002&uid=900000003"},
-  {"uid":"900000004","img":"","role":4,"integral":0,"name":"郭嘉渲","personId":910000004,"url":""}]}}
+  {"uid":"900000002","averageWork":0,"img":"https://photo.chaoxing.com/p/900000002_80","role":4,"integral":"0.0","isGroupLeader":false,"name":"学生甲","personId":910000003,"url":"https://mobilelearn.chaoxing.com/widget/userStudyInfo/studyInfo?courseId=930000003&classId=920000002&uid=900000002"},
+  {"uid":"900000003","img":"https://photo.chaoxing.com/p/900000003_80","role":4,"integral":"12.5","name":"学生乙","personId":910000005,"url":"https://mobilelearn.chaoxing.com/widget/userStudyInfo/studyInfo?courseId=930000003&classId=920000002&uid=900000003"},
+  {"uid":"900000004","img":"","role":4,"integral":0,"name":"学生丙","personId":910000004,"url":""}]}}
 ''';
 
 const CourseItem _item = CourseItem(
   clazzId: 920000002,
   courseId: 930000003,
-  courseName: '人力资源招聘与选拔',
+  courseName: '示例课程',
   personId: '910000001',
 );
 
@@ -96,9 +96,9 @@ void main() {
       final List<ClassMember> t = CourseInfoService.parseTeachers(_teachersBody);
       expect(t.length, 2);
       expect(t.first.uid, '910000102');
-      expect(t.first.name, '2024春');
+      expect(t.first.name, '教师甲');
       expect(t.first.isTeacher, isTrue);
-      expect(t.last.name, '李老师');
+      expect(t.last.name, '教师乙');
     });
 
     test('学生：名字/头像/积分/学习页 URL 都带出来', () {
@@ -109,7 +109,7 @@ void main() {
       expect(r.lastClazzPersonId, 910000007);
       final ClassMember a = r.students[1];
       expect(a.uid, '900000003');
-      expect(a.name, '杨婷钰');
+      expect(a.name, '学生乙');
       expect(a.score, '12.5');
       expect(a.studyUrl, contains('widget/userStudyInfo/studyInfo'));
       expect(r.students[2].score, '0', reason: '数字 0 也要能取');

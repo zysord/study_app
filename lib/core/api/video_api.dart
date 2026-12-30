@@ -152,13 +152,13 @@ class VideoService {
 
   // ------------------------------------------------------- 视频页配置
 
-  static Uri cardsUri(CourseIdentity item, int knowledgeId) {
+  static Uri cardsUri(CourseIdentity item, int knowledgeId, {int num = 0}) {
     final String cpi =
         item.personId.isNotEmpty ? item.personId : Account.instance.uid;
     return Uri.parse(
       'https://mooc1-api.chaoxing.com/knowledge/cards'
       '?clazzid=${item.clazzId}&courseid=${item.courseId}'
-      '&knowledgeid=$knowledgeId&num=0&isPhone=1&control=true'
+      '&knowledgeid=$knowledgeId&num=$num&isPhone=1&control=true'
       '&cpi=$cpi&pagestate=0&isMicroCourse=false',
     );
   }
@@ -233,7 +233,7 @@ class VideoService {
     );
   }
 
-  /// 服务端的 `otherInfo` 会带尾巴：`nodeId_…-enc_…&courseId=247345021`。
+  /// 服务端的 `otherInfo` 会带尾巴：`nodeId_…-enc_…&courseId=930000011`。
   ///
   /// 原生/H5 都是**直接拼进 URL 不转义**，于是 `&courseId=` 变成了独立参数。
   /// 我们这里拆开：`otherInfo` 只留主体，其余 k=v 交给调用方（courseId）。

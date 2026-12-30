@@ -183,7 +183,7 @@ String bridgeTestHtml() => '''
     // cxWebRequestSign 内部走 WebCrypto → 返回 Promise，必须 await 后再取长度
     Promise.resolve()
       .then(function () {
-        return window.__CX_SHELL_SIGN__({param: 'submitExam_158805061-108692981-1797000000000-'});
+        return window.__CX_SHELL_SIGN__({param: 'submitExam_900000001-920000011-1797000000000-'});
       })
       .then(function (sig) {
         sig = String(sig);

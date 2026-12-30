@@ -36,7 +36,7 @@ void main() {
         item(1, folder: '软件工程', className: '示例课程-0001A'),
         item(2, folder: '软件工程'),
         item(3, folder: '公选课', students: 0, beginDate: ''),
-        item(4, folder: '公选课', className: '马克思主义基本原理-0003B'),
+        item(4, folder: '公选课', className: '示例课程-0003B'),
         item(5, isStart: false),
       ];
 

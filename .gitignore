@@ -43,6 +43,8 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+# Gradle 构建输出（含 reports/problems/problems-report.html）
+/android/build/
 
 # 本机环境与临时文件
 android/local.properties
@@ -55,3 +57,8 @@ android/key.properties
 android/app/key.jks
 *.keystore
 *.jks
+
+# 文档站（VitePress）
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
