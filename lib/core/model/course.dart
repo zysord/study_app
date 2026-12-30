@@ -73,10 +73,10 @@ class CourseItem implements CourseIdentity {
   @override
   final int courseId;
 
-  /// 课程名（`course.data[0].name`，如「算法分析与设计」）。
+  /// 课程名（`course.data[0].name`，如「示例课程」）。
   final String courseName;
 
-  /// 班级名（`content.name`，如「算法分析与设计-0001A」）。
+  /// 班级名（`content.name`，如「示例课程-0001A」）。
   final String className;
 
   final String teacher;
@@ -389,8 +389,8 @@ class CourseListResult {
 ///
 /// 这些页面必须同时带 `enc` 与 `openc`，缺一个就跳「温馨提示」：
 /// ```
-/// /work/getAllWork?…&enc=<32hex>&openc=<32hex>   → <title>算法分析与设计-作业</title>
-/// /exam-ans/exam/test?…                          → <title>算法分析与设计-考试</title>
+/// /work/getAllWork?…&enc=<32hex>&openc=<32hex>   → <title>示例课程-作业</title>
+/// /exam-ans/exam/test?…                          → <title>示例课程-考试</title>
 /// （只给 enc、或都不给 → title 温馨提示，780 字节的那个拦截页）
 /// ```
 /// 两个 token 都由服务端在**渲染课程首页时**下发，所以先 GET 一次课程首页再解析。

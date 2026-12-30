@@ -119,7 +119,7 @@ class VideoPageConfig {
   });
 
   /// 上报基础地址（服务器下发），例：
-  /// `https://mooc1-api.chaoxing.com/mooc-ans/multimedia/log/a/388903654`。
+  /// `https://mooc1-api.chaoxing.com/mooc-ans/multimedia/log/a/900000001`。
   final String reportUrl;
 
   /// 上报间隔（**秒**；服务端字段，客户端按毫秒用）。

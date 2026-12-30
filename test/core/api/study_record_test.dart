@@ -21,7 +21,7 @@ const String _realBody = '''
 const CourseItem _item = CourseItem(
   clazzId: 920000002,
   courseId: 930000003,
-  courseName: '人力资源招聘与选拔',
+  courseName: '示例课程',
   personId: '910000001',
 );
 

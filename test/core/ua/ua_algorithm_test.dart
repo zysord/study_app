@@ -1,46 +1,46 @@
 import 'package:study_app/core/ua/ua_algorithm.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// 理论校验：Dart 实现必须与独立实现生成的结果以及真机/浏览器抓到的真实 UA 逐字节一致。
+/// 理论校验：Dart 实现必须与独立实现生成的结果一致；测试向量使用合成 uniqueId（9 开头），结构与真实 UA 同形。
 void main() {
   group('schild / UA 生成', () {
-    // 测试向量：学习通 6.7.2 的 UA 与 schild。
-    test('6.7.2 / SM-N9006 → 8ebf7ac2…', () {
+    // 合成测试向量：6.7.2 UA 与 schild（uniqueId 已替换为 9 开头合成值）。
+    test('6.7.2 / SM-N9006 → a473aa85…', () {
       const UaProfile p = UaProfile(
         httpAgent: 'Dalvik/2.1.0 (Linux; U; Android 15; SM-N9006 Build/V417IR)',
         model: 'SM-N9006',
         versionName: '6.7.2',
         versionCode: 10936,
         agentCode: '311',
-        uniqueId: '4d1e02b018074aeb9548573487cee30e',
+        uniqueId: '90000000000000000000000000000001',
       );
       expect(UaAlgorithm.schild(UaAlgorithm.buildSuffix(p)),
-          '8ebf7ac24680ad4fcc5d9fc5994f42ef');
+          'a473aa85a0740e804924d11c794eab93');
       expect(
         UaAlgorithm.build(p),
         'Dalvik/2.1.0 (Linux; U; Android 15; SM-N9006 Build/V417IR) '
-        '(schild:8ebf7ac24680ad4fcc5d9fc5994f42ef) '
+        '(schild:a473aa85a0740e804924d11c794eab93) '
         '(device:SM-N9006) Language/zh_CN_#Hans '
         'com.chaoxing.mobile/ChaoXingStudy_3_6.7.2_android_phone_10936_311 '
-        '(@Kalimdor)_4d1e02b018074aeb9548573487cee30e',
+        '(@Kalimdor)_90000000000000000000000000000001',
       );
     });
 
-    // 测试向量：MuMu(2201123C/Android 15) 参数生成，已通过服务端考试门校验。
-    test('7.0.6 / 2201123C → 43df9c8b…', () {
+    // 合成测试向量：7.0.6 / 2201123C 参数生成（uniqueId 已替换为 9 开头合成值）。
+    test('7.0.6 / 2201123C → e0c0f60c…', () {
       const UaProfile p = UaProfile(
         httpAgent: 'Dalvik/2.1.0 (Linux; U; Android 15; 2201123C Build/V417IR)',
         model: '2201123C',
         versionName: '7.0.6',
         versionCode: 10997,
         agentCode: '264',
-        uniqueId: '4d1e02b018074aeb9548573487cee30e',
+        uniqueId: '90000000000000000000000000000001',
       );
       expect(UaAlgorithm.schild(UaAlgorithm.buildSuffix(p)),
-          '43df9c8be4c95109c9e99d25eb4254b0');
+          'e0c0f60c58d96d28f0454a298dfd54c8');
     });
 
-    // 证据来源：浏览器实际发出、服务端返回完整考试页那次请求的 User-Agent 头。
+    // 合成测试向量：Pixel 6 / 7.0.6 / 假 uniqueId（结构与真实 UA 同形）。
     test('Pixel 6 / 7.0.6 / 假 uniqueId → e925474a…', () {
       const UaProfile p = UaProfile(
         httpAgent:
@@ -74,13 +74,13 @@ void main() {
   });
 
   group('UA 解析（与页面同一正则）', () {
-    test('解析真实 6.7.2 UA', () {
+    test('解析 6.7.2 UA（合成向量）', () {
       final UaFields? f = UaAlgorithm.parse(
         'Dalvik/2.1.0 (Linux; U; Android 15; SM-N9006 Build/V417IR) '
-        '(schild:8ebf7ac24680ad4fcc5d9fc5994f42ef) (device:SM-N9006) '
+        '(schild:a473aa85a0740e804924d11c794eab93) (device:SM-N9006) '
         'Language/zh_CN_#Hans '
         'com.chaoxing.mobile/ChaoXingStudy_3_6.7.2_android_phone_10936_311 '
-        '(@Kalimdor)_4d1e02b018074aeb9548573487cee30e',
+        '(@Kalimdor)_90000000000000000000000000000001',
       );
       expect(f, isNotNull);
       expect(f!.tag, '3');
@@ -94,10 +94,10 @@ void main() {
     test('解析 7.0.6 / 264', () {
       final UaFields? f = UaAlgorithm.parse(
         'Dalvik/2.1.0 (Linux; U; Android 15; 2201123C Build/V417IR) '
-        '(schild:43df9c8be4c95109c9e99d25eb4254b0) (device:2201123C) '
+        '(schild:e0c0f60c58d96d28f0454a298dfd54c8) (device:2201123C) '
         'Language/zh_CN_#Hans '
         'com.chaoxing.mobile/ChaoXingStudy_3_7.0.6_android_phone_10997_264 '
-        '(@Kalimdor)_4d1e02b018074aeb9548573487cee30e',
+        '(@Kalimdor)_90000000000000000000000000000001',
       );
       expect(f!.versionCode, '10997');
       expect(f.agentCode, '264');
@@ -116,10 +116,10 @@ void main() {
   group('签名开关判定（checkClientSignatureSupport 的等价实现）', () {
     const String ua264 =
         'Dalvik/2.1.0 (Linux; U; Android 15; 2201123C Build/V417IR) '
-        '(schild:43df9c8be4c95109c9e99d25eb4254b0) (device:2201123C) '
+        '(schild:e0c0f60c58d96d28f0454a298dfd54c8) (device:2201123C) '
         'Language/zh_CN_#Hans '
         'com.chaoxing.mobile/ChaoXingStudy_3_7.0.6_android_phone_10997_264 '
-        '(@Kalimdor)_4d1e02b018074aeb9548573487cee30e';
+        '(@Kalimdor)_90000000000000000000000000000001';
 
     test('agentCode 264 < 340 → 不要求签名（普通表单交卷）', () {
       expect(UaAlgorithm.signatureRequired(ua264), isFalse);
